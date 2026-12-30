@@ -130,7 +130,7 @@ On this simulator, graph neural networks do not improve on logistic regression, 
 
 Code, seeds, tests and every reported number are in this repository. See [gnn_extension/README.md](../gnn_extension/README.md) for the commands and [metrics_verified.json](../gnn_extension/metrics_verified.json) for the numbers.
 
-**Acknowledgement.** The code, experiments and text were produced with the help of Claude, an AI system by Anthropic, under the author's direction. The simulator and the original data come from the [Vouchsafe Sequential Matching Problem](https://github.com/RomeoJulietLove/The-Sequential-Matching-Problem) kit.
+**Acknowledgement.** The simulator and the original data come from the [Vouchsafe Sequential Matching Problem](https://github.com/RomeoJulietLove/The-Sequential-Matching-Problem) kit.
 
 ## References
 
