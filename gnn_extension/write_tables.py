@@ -1,4 +1,4 @@
-"""Fill the results blocks in the READMEs from metrics_verified.json, so no number is typed by hand.
+"""Fill the results blocks in the READMEs and the paper from metrics_verified.json, so no number is typed by hand.
 Run: python -m gnn_extension.write_tables"""
 import json
 import re
@@ -34,7 +34,7 @@ def tables(r):
 
 def main():
     block = tables(json.loads((HERE / 'metrics_verified.json').read_text()))
-    for path in (HERE.parent / 'README.md', HERE / 'README.md'):
+    for path in (HERE.parent / 'README.md', HERE / 'README.md', HERE.parent / 'paper' / 'PAPER.md'):
         text = path.read_text()
         new, n = re.subn(r'(<!-- gnn-results:start -->\n).*?(<!-- gnn-results:end -->)', lambda m: m[1] + block + '\n' + m[2], text, flags=re.S)
         if n != 1:

@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: If you use this work, please cite it as below.
+title: "When a graph neural network does not help: link prediction and blossom matching for reciprocal introductions"
+type: software
+authors:
+  - family-names: Mishra
+    given-names: Shuryans
+date-released: 2026-12-30
+repository-code: https://github.com/shuryansmishra/graph-sequential-matching

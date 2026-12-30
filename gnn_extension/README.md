@@ -37,7 +37,7 @@ Expected mutual yeses per pool in the crowded what-if market, scored with the si
 
 Every number is in [metrics_verified.json](metrics_verified.json), and `write_tables.py` fills the tables from it.
 
-**Random negatives would have misled us.** GraphSAGE trained with randomly sampled non-pairs scores ROC-AUC 0.977 at telling real matches from random pairs. The same models score 0.539 (0.499 to 0.577) at the real question, which introductions succeed. Most random pairs break a hard constraint, so the first task is easy and useless for matching.
+**Random negatives would have misled us.** GraphSAGE trained with randomly sampled non-pairs scores ROC-AUC 0.977 at telling real matches from random pairs. The same models score 0.539 (0.499 to 0.577) at the real question, which introductions succeed. Very few random pairs could be introduced at all, so the first task is easy and useless for matching.
 
 **Why the graph adds so little**
 - The message graph is sparse: on average 67 past introductions among 200 people, 127 of them with none, in 139 separate components. The Fiedler value of the whole graph is therefore 0. Inside the largest component (29 people on average) it is 0.030.

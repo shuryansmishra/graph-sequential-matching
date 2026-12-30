@@ -1,8 +1,10 @@
-# The Sequential Matching Problem
+# Graph neural networks and blossom matching for reciprocal introductions
+
+**Paper:** [read online](paper/PAPER.md) or [PDF](paper/PAPER.pdf) · **Code and method:** [gnn_extension/](gnn_extension/README.md) · **All numbers:** [metrics_verified.json](gnn_extension/metrics_verified.json)
 
 > **This is a separate copy** of [the original submission](https://github.com/shuryansmishra/The-One-Introduction-Problem-Round-1-Research-Note), extended with a graph neural network study in [gnn_extension/](gnn_extension/README.md). The core solver is unchanged.
 
-## Graph neural network extension
+## Summary
 
 Can a graph neural network choose better introductions? On this simulator, no. GraphSAGE and GAT did not beat logistic regression on unseen pools, and learned weights did not improve the matching. Using Edmonds' blossom instead of greedy matching did improve it, by 0.113 expected mutual yeses per pool with the original formula (95% interval 0.050 to 0.181).
 
@@ -33,7 +35,31 @@ Can a graph neural network choose better introductions? On this simulator, no. G
 Expected mutual yeses per pool in the crowded what-if market, scored with the simulator's hidden probabilities.
 <!-- gnn-results:end -->
 
-[Method, reasons, limits and commands](gnn_extension/README.md)
+## Reproduce
+
+```bash
+pip install -r gnn_extension/requirements.txt
+python -m gnn_extension.worlds          # generate the synthetic pools
+python -m gnn_extension.eval_and_match  # train, test and match
+python -m unittest                      # 31 original tests and 9 new ones
+```
+
+Python 3.10 or later; tested on 3.13, CPU only. [Full instructions, method and limits](gnn_extension/README.md).
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| [paper/](paper/PAPER.md) | Research paper |
+| [gnn_extension/](gnn_extension/README.md) | Graph models, evaluation, tests, figure and saved results |
+| `src/`, `policy.py`, `evaluate.py`, `kit.py` | Original matching engine and simulator, unchanged |
+| `data/` | Ten synthetic pools from the original kit |
+
+To cite this work, use [CITATION.cff](CITATION.cff). The starter kit is under the [MIT licence](LICENSE) and its data under a [synthetic-data permission](DATA_LICENSE.md). No licence has been chosen yet for the new work.
+
+## Limits
+
+All people and outcomes are synthetic, and the matching result covers one hypothetical day.
 
 **The full policy still loses to the greedy baseline.** That is a separate, 60-day test from the original project: 0.250 against 0.389 mutual second-meeting intentions per 100 members over 18 episodes ([final.json](results/final.json), [baseline_greedy.json](results/baseline_greedy.json)). The one-day advantage above does not change that result.
 
