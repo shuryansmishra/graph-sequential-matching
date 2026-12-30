@@ -1,0 +1,6 @@
+# Only for gnn_extension/. The core solver and its Docker image need just ../requirements.txt.
+-r ../requirements.txt
+torch==2.9.1            # torch 2.16 removed torch.jit.script, which torch_geometric 2.8.1 calls on import
+torch_geometric==2.8.1
+scikit-learn==1.10.0
+matplotlib>=3.9

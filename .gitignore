@@ -5,3 +5,4 @@ results/*
 !results/*.json
 .env
 .env.*
+gnn_extension/cache/

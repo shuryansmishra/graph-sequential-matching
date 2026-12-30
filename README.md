@@ -1,5 +1,46 @@
 # The Sequential Matching Problem
 
+> **This is a separate copy** of [the original submission](https://github.com/shuryansmishra/The-One-Introduction-Problem-Round-1-Research-Note), extended with a graph neural network study in [gnn_extension/](gnn_extension/README.md). The core solver is unchanged.
+
+## Graph neural network extension
+
+Can a graph neural network choose better introductions? On this simulator, no. GraphSAGE and GAT did not beat logistic regression on unseen pools, and learned weights did not improve the matching. Using Edmonds' blossom instead of greedy matching did improve it, by 0.113 expected mutual yeses per pool with the original formula (95% interval 0.050 to 0.181).
+
+![Dashboard](gnn_extension/figures/GNN_Matching_Diagnostic_Dashboard.png)
+
+<!-- gnn-results:start -->
+| Model | Test ROC-AUC | Test average precision | ROC-AUC minus logistic regression |
+|---|---|---|---|
+| Original formula (no training) | 0.574 (0.539 to 0.611) | 0.187 (0.157 to 0.226) | -0.029 (-0.063 to +0.004) |
+| Logistic regression | 0.604 (0.567 to 0.644) | 0.205 (0.168 to 0.255) | reference |
+| Small neural network, no graph | 0.591 (0.555 to 0.633) | 0.184 (0.156 to 0.227) | -0.013 (-0.032 to +0.006) |
+| GraphSAGE, 2 layers | 0.580 (0.548 to 0.617) | 0.201 (0.170 to 0.245) | -0.024 (-0.052 to +0.006) |
+| GraphSAGE with messages switched off | 0.592 (0.555 to 0.631) | 0.197 (0.167 to 0.241) | -0.011 (-0.033 to +0.011) |
+| GAT (GATv2), 2 layers | 0.602 (0.571 to 0.637) | 0.206 (0.173 to 0.250) | -0.002 (-0.027 to +0.025) |
+| Simulator's hidden truth (upper bound) | 0.713 (0.673 to 0.752) | 0.290 (0.241 to 0.350) | +0.109 (+0.071 to +0.147) |
+
+60 unseen pools, 1,423 introductions, 205 mutual yeses (base rate 0.144). Brackets are 95% intervals from resampling whole pools. Learned networks are averaged over 5 training seeds.
+
+| Pair weights | Greedy matching | Edmonds' blossom | Blossom minus blossom with original formula |
+|---|---|---|---|
+| Random | 1.956 (1.808 to 2.099) | 2.163 (1.996 to 2.331) | -0.090 (-0.140 to -0.038) |
+| Original formula (no training) | 2.140 (1.976 to 2.300) | 2.253 (2.077 to 2.419) | +0.000 (+0.000 to +0.000) |
+| Logistic regression | 2.086 (1.930 to 2.237) | 2.260 (2.092 to 2.426) | +0.007 (-0.035 to +0.048) |
+| GraphSAGE, 2 layers | 2.094 (1.934 to 2.249) | 2.243 (2.075 to 2.399) | -0.010 (-0.050 to +0.033) |
+| GAT (GATv2), 2 layers | 2.091 (1.932 to 2.242) | 2.259 (2.082 to 2.430) | +0.006 (-0.035 to +0.050) |
+| Simulator's hidden truth (upper bound) | 2.630 (2.431 to 2.836) | 2.643 (2.448 to 2.828) | +0.390 (+0.333 to +0.448) |
+
+Expected mutual yeses per pool in the crowded what-if market, scored with the simulator's hidden probabilities.
+<!-- gnn-results:end -->
+
+[Method, reasons, limits and commands](gnn_extension/README.md)
+
+**The full policy still loses to the greedy baseline.** That is a separate, 60-day test from the original project: 0.250 against 0.389 mutual second-meeting intentions per 100 members over 18 episodes ([final.json](results/final.json), [baseline_greedy.json](results/baseline_greedy.json)). The one-day advantage above does not change that result.
+
+---
+
+## Original project
+
 **Final participant release 1.0.0 | Vouchsafe | 5 October 2026**
 
 Build a policy that decides who to introduce, when to wait and what to clarify, using incomplete reciprocal preferences and delayed feedback. Every person, conversation and outcome in this kit is synthetic.
