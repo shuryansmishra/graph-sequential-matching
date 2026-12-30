@@ -55,6 +55,8 @@ Python 3.10 or later; tested on 3.13, CPU only. [Full instructions, method and l
 | `src/`, `policy.py`, `evaluate.py`, `kit.py` | Original matching engine and simulator, unchanged |
 | `data/` | Ten synthetic pools from the original kit |
 
+[What changed from the original project](docs/CHANGES_FROM_ORIGINAL.md)
+
 To cite this work, use [CITATION.cff](CITATION.cff). The starter kit is under the [MIT licence](LICENSE) and its data under a [synthetic-data permission](DATA_LICENSE.md). No licence has been chosen yet for the new work.
 
 ## Limits
